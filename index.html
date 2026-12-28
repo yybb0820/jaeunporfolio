@@ -61,21 +61,28 @@ img { display: block; width: 100%; height: auto; }
 .photos { display: flex; flex-direction: column; gap: var(--gap); }
 
 /* 3. 목차 */
-.contents { min-height: 100vh; min-height: 100svh; padding: 0 var(--pad); display: flex; color: var(--ink); }
+.contents { --n: clamp(26px, 2.7vw, 48px); min-height: 100vh; min-height: 100svh; padding: 0 var(--pad); display: flex; color: var(--ink); }
 .group { position: relative; flex: 3; display: flex; }
 .group.essay { flex: 2; }
 .group h2 { position: absolute; top: var(--pad); left: 20px; font-size: 16px; font-weight: 700; }
 .group h2 span { font-weight: 400; }
 .group ol { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 0; list-style: none; }
-.group li { border-left: 1px solid #d3cfc1; }
-.group a { display: block; height: 100%; padding: 26vh 20px var(--pad); }
+.group li { position: relative; padding-left: 1px; }
+/* 세로줄: 01과 04는 위 끝까지, 나머지는 숫자 2mm 위에서 시작 */
+.group li::before { content: ""; position: absolute; left: 0; bottom: 0; width: 1px; background: #c9c4b4; top: calc(26vh + var(--n) * .07 - 2mm); }
+.group li:first-child::before { top: 0; }
+.group a { display: flex; flex-direction: column; height: 100%; padding: 26vh 20px 0; }
 .group a:hover { text-decoration: none; }
 .group a:hover .t { text-decoration: underline; text-underline-offset: 4px; }
-.num { font-family: Anton, Impact, sans-serif; font-size: clamp(52px, 5.4vw, 96px); line-height: 1; color: var(--red); margin-bottom: 9vh; }
-.t { font-weight: 700; margin-bottom: 14px; }
-.q { font-size: 13px; line-height: 1.65; margin-top: 14px; }
+.num { font-family: Anton, Impact, sans-serif; font-size: var(--n); line-height: 1; color: var(--red); margin-bottom: 9vh; }
+.t { font-weight: 700; margin-bottom: 10px; }
+.q { font-weight: 700; font-style: italic; font-size: 13px; line-height: 1.65; min-height: 5em; margin-bottom: 18px; }
 .frame { background: #e2dfd3; aspect-ratio: 11 / 8; overflow: hidden; }
 .frame img { height: 100%; object-fit: cover; }
+/* 목차 사진: 줄과 줄 사이, 페이지 맨 아래까지 꽉 채움 */
+.group .frame { position: relative; flex: 1; min-height: 240px; margin: 0 -20px; aspect-ratio: auto; }
+.group .frame img { position: absolute; inset: 0; object-position: 42% 50%; }   /* 왼쪽 산양 얼굴이 보이는 위치 */
+@media (max-width: 1200px) { .q { min-height: 6.7em; } }
 
 /* 4. 글 페이지: 왼쪽 글, 오른쪽 사진 */
 .work {
@@ -87,7 +94,7 @@ img { display: block; width: 100%; height: auto; }
 .head h1 { margin-top: 11vh; font-size: clamp(28px, 2.7vw, 46px); font-weight: 700; line-height: 1.4; letter-spacing: -.03em; color: var(--red); text-wrap: balance; }
 .slash { margin: 14px 0; font-size: 22px; }
 .by { font-size: 14px; }
-.lead { max-width: 28em; margin: 32px auto 0; font-weight: 700; line-height: 1.9; text-wrap: balance; }
+.lead { font-style: italic; max-width: 28em; margin: 32px auto 0; font-weight: 700; line-height: 1.9; text-wrap: balance; }
 .text { font-size: 16px; line-height: 2; white-space: pre-line; }
 .back { display: inline-block; margin-top: 72px; padding: 8px 18px; border: 1.5px solid var(--red); border-radius: 999px; color: var(--red); line-height: 1.35; }
 .back:hover { background: var(--red); color: var(--paper); text-decoration: none; }
@@ -113,10 +120,13 @@ img { display: block; width: 100%; height: auto; }
   .group.essay { margin-top: 64px; }
   .group h2 { position: static; margin-bottom: 16px; }
   .group ol { display: block; }
-  .group li { border-left: 0; border-top: 1px solid #d3cfc1; }
-  .group a { padding: 20px 0 32px; display: grid; grid-template-columns: 72px minmax(0, 1fr); }
+  .group li { padding: 0; border-top: 1px solid #c9c4b4; }
+  .group li::before { display: none; }
+  .group .frame { margin: 0; min-height: 0; aspect-ratio: 11 / 8; }
+  .q { min-height: 0; }
+  .group a { height: auto; padding: 20px 0 32px; display: grid; grid-template-columns: 72px minmax(0, 1fr); }
   .group a > * { grid-column: 2; }
-  .group .num { grid-column: 1; grid-row: 1 / 4; font-size: 48px; margin: 0; }
+  .group .num { grid-column: 1; grid-row: 1 / 4; font-size: 28px; margin: 0; }
   .work { grid-template-columns: minmax(0, 1fr); }
   .left { display: contents; }
   .head { order: 1; min-height: 0; padding-bottom: 48px; }
@@ -160,20 +170,20 @@ img { display: block; width: 100%; height: auto; }
         <li><a href="#work1">
           <p class="num">01</p>
           <p class="t">사하라의 산양</p>
-          <div class="frame"><img src="work1.jpg" alt=""></div>
           <p class="q">"어떤 의미가 있는 가상의 일이라고 느껴지지 않는 거야. 진정으로 품고 싶었어."</p>
+          <div class="frame"><img src="work1.jpg" alt=""></div>
         </a></li>
         <li><a href="#work2">
           <p class="num">02</p>
           <p class="t">두 번째 소설 제목</p>
-          <div class="frame"><!-- 사진: <img src="work2.jpg" alt=""> --></div>
           <p class="q">두 번째 소설의 문장</p>
+          <div class="frame"><!-- 사진: <img src="work2.jpg" alt=""> --></div>
         </a></li>
         <li><a href="#work3">
           <p class="num">03</p>
           <p class="t">세 번째 소설 제목</p>
-          <div class="frame"><!-- 사진: <img src="work3.jpg" alt=""> --></div>
           <p class="q">세 번째 소설의 문장</p>
+          <div class="frame"><!-- 사진: <img src="work3.jpg" alt=""> --></div>
         </a></li>
       </ol>
     </div>
@@ -183,14 +193,14 @@ img { display: block; width: 100%; height: auto; }
         <li><a href="#work4">
           <p class="num">04</p>
           <p class="t">첫 번째 에세이 제목</p>
-          <div class="frame"><!-- 사진: <img src="work4.jpg" alt=""> --></div>
           <p class="q">첫 번째 에세이의 문장</p>
+          <div class="frame"><!-- 사진: <img src="work4.jpg" alt=""> --></div>
         </a></li>
         <li><a href="#work5">
           <p class="num">05</p>
           <p class="t">두 번째 에세이 제목</p>
-          <div class="frame"><!-- 사진: <img src="work5.jpg" alt=""> --></div>
           <p class="q">두 번째 에세이의 문장</p>
+          <div class="frame"><!-- 사진: <img src="work5.jpg" alt=""> --></div>
         </a></li>
       </ol>
     </div>
