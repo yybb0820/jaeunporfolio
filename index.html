@@ -6,7 +6,7 @@
 <title>백재은</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Noto+Sans+KR:wght@400;700;900&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+KR:wght@400;700;900&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root {
   --paper: #f1f0e8;   /* 빈티지 화이트 */
@@ -61,35 +61,44 @@ img { display: block; width: 100%; height: auto; }
 .photos { display: flex; flex-direction: column; gap: var(--gap); }
 
 /* 3. 목차 */
-.contents {
-  min-height: 100vh; min-height: 100svh; padding: var(--pad);
-  display: flex; flex-direction: column; gap: 48px;
-}
-.contents header { display: flex; justify-content: space-between; }
-.contents h2 { font-size: inherit; font-weight: 400; }
-.row {
-  margin-block: auto; padding: 0; list-style: none;
-  display: grid; grid-template-columns: 47fr 31fr 15fr; gap: var(--gap); align-items: start;
-}
-.row a { display: block; }
-.frame { background: #e2dfd3; overflow: hidden; aspect-ratio: 15 / 8; }
-li:nth-child(2) .frame { aspect-ratio: 11 / 12; }
-li:nth-child(3) .frame { aspect-ratio: 10 / 11; }
+.contents { min-height: 100vh; min-height: 100svh; padding: 0 var(--pad); display: flex; color: var(--ink); }
+.group { position: relative; flex: 3; display: flex; }
+.group.essay { flex: 2; }
+.group h2 { position: absolute; top: var(--pad); left: 20px; font-size: 16px; font-weight: 700; }
+.group h2 span { font-weight: 400; }
+.group ol { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 0; list-style: none; }
+.group li { border-left: 1px solid #d3cfc1; }
+.group a { display: block; height: 100%; padding: 26vh 20px var(--pad); }
+.group a:hover { text-decoration: none; }
+.group a:hover .t { text-decoration: underline; text-underline-offset: 4px; }
+.num { font-family: Anton, Impact, sans-serif; font-size: clamp(52px, 5.4vw, 96px); line-height: 1; color: var(--red); margin-bottom: 9vh; }
+.t { font-weight: 700; margin-bottom: 14px; }
+.q { font-size: 13px; line-height: 1.65; margin-top: 14px; }
+.frame { background: #e2dfd3; aspect-ratio: 11 / 8; overflow: hidden; }
 .frame img { height: 100%; object-fit: cover; }
-.row p { margin-top: 12px; padding-right: 12px; }
 
-/* 4. 글 페이지 */
-.title-page {
-  min-height: 100vh; min-height: 100svh; padding: var(--pad);
-  display: grid; place-items: center; text-align: center;
+/* 4. 글 페이지: 왼쪽 글, 오른쪽 사진 */
+.work {
+  padding: var(--pad); color: var(--ink);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 96px); align-items: start;
 }
-.title-page h1 { font-size: clamp(36px, 6.5vw, 104px); font-weight: 700; line-height: 1.2; letter-spacing: -.04em; text-wrap: balance; }
-.text {
-  max-width: 38em; margin: 0 auto; padding: 12vh 24px;
-  color: var(--ink); font-family: "Gowun Batang", serif; font-size: 18px; line-height: 2;
-  white-space: pre-line;
+.head { min-height: 56vh; padding-bottom: 72px; text-align: center; }
+.cat { font-size: 14px; font-weight: 700; }
+.head h1 { margin-top: 11vh; font-size: clamp(28px, 2.7vw, 46px); font-weight: 700; line-height: 1.4; letter-spacing: -.03em; color: var(--red); text-wrap: balance; }
+.slash { margin: 14px 0; font-size: 22px; }
+.by { font-size: 14px; }
+.lead { max-width: 28em; margin: 32px auto 0; font-weight: 700; line-height: 1.9; text-wrap: balance; }
+.text { font-size: 16px; line-height: 2; white-space: pre-line; }
+.back { display: inline-block; margin-top: 72px; padding: 8px 18px; border: 1.5px solid var(--red); border-radius: 999px; color: var(--red); line-height: 1.35; }
+.back:hover { background: var(--red); color: var(--paper); text-decoration: none; }
+.pics {
+  position: sticky; top: var(--pad); justify-self: end;
+  width: min(100%, calc((100vh - 2 * var(--pad) - var(--gap)) / 1.3));
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: start;
 }
-.back { display: block; width: max-content; margin: 0 auto; padding: 12px 24px 14vh; }
+.pics .big { grid-column: 1 / -1; }
+.pics .wide { aspect-ratio: 3 / 2; }
+.pics .tall { aspect-ratio: 9 / 10; }
 
 @media (max-width: 760px) {
   .about { --d: 25vw; grid-template-columns: minmax(0, 1fr); gap: 48px; }
@@ -99,8 +108,20 @@ li:nth-child(3) .frame { aspect-ratio: 10 / 11; }
   .about h2 .me { grid-area: 4 / 1 / 5 / -1; }
   .bio { grid-area: 5 / 1 / 6 / -1; margin-top: 12px; }
   .contact { grid-area: 2 / 1 / 3 / -1; margin-top: -4px; }
-  .row { grid-template-columns: 1fr; gap: 40px; }
-  .text { font-size: 17px; }
+  .contents { display: block; padding: var(--pad); }
+  .group { display: block; }
+  .group.essay { margin-top: 64px; }
+  .group h2 { position: static; margin-bottom: 16px; }
+  .group ol { display: block; }
+  .group li { border-left: 0; border-top: 1px solid #d3cfc1; }
+  .group a { padding: 20px 0 32px; display: grid; grid-template-columns: 72px minmax(0, 1fr); }
+  .group a > * { grid-column: 2; }
+  .group .num { grid-column: 1; grid-row: 1 / 4; font-size: 48px; margin: 0; }
+  .work { grid-template-columns: minmax(0, 1fr); }
+  .left { display: contents; }
+  .head { order: 1; min-height: 0; padding-bottom: 48px; }
+  .pics { order: 2; position: static; width: 100%; margin-bottom: 48px; }
+  .body { order: 3; }
 }
 </style>
 </head>
@@ -132,56 +153,163 @@ li:nth-child(3) .frame { aspect-ratio: 10 / 11; }
   </section>
 
   <!-- ========== 세 번째 페이지: 목차 ========== -->
-  <section class="contents" id="contents">
-    <header><p>백재은</p><h2>목차</h2></header>
-    <ul class="row">
-      <li><a href="#work1">
-        <div class="frame">
-          <!-- 사진 넣을 때: 이 줄을 <img src="work1.jpg" alt=""> 로 바꾸기 -->
-        </div>
-        <p>첫 번째 글의 문장</p>
-      </a></li>
-      <li><a href="#work2">
-        <div class="frame">
-          <!-- 사진 넣을 때: 이 줄을 <img src="work2.jpg" alt=""> 로 바꾸기 -->
-        </div>
-        <p>두 번째 글의 문장</p>
-      </a></li>
-      <li><a href="#work3">
-        <div class="frame">
-          <!-- 사진 넣을 때: 이 줄을 <img src="work3.jpg" alt=""> 로 바꾸기 -->
-        </div>
-        <p>세 번째 글의 문장</p>
-      </a></li>
-    </ul>
+  <section class="contents" id="contents" aria-label="목차">
+    <div class="group novel">
+      <h2>단편소설 <span lang="en">novel</span></h2>
+      <ol>
+        <li><a href="#work1">
+          <p class="num">01</p>
+          <p class="t">사하라의 산양</p>
+          <div class="frame"><img src="work1.jpg" alt=""></div>
+          <p class="q">"어떤 의미가 있는 가상의 일이라고 느껴지지 않는 거야. 진정으로 품고 싶었어."</p>
+        </a></li>
+        <li><a href="#work2">
+          <p class="num">02</p>
+          <p class="t">두 번째 소설 제목</p>
+          <div class="frame"><!-- 사진: <img src="work2.jpg" alt=""> --></div>
+          <p class="q">두 번째 소설의 문장</p>
+        </a></li>
+        <li><a href="#work3">
+          <p class="num">03</p>
+          <p class="t">세 번째 소설 제목</p>
+          <div class="frame"><!-- 사진: <img src="work3.jpg" alt=""> --></div>
+          <p class="q">세 번째 소설의 문장</p>
+        </a></li>
+      </ol>
+    </div>
+    <div class="group essay">
+      <h2>에세이 <span lang="en">essay</span></h2>
+      <ol>
+        <li><a href="#work4">
+          <p class="num">04</p>
+          <p class="t">첫 번째 에세이 제목</p>
+          <div class="frame"><!-- 사진: <img src="work4.jpg" alt=""> --></div>
+          <p class="q">첫 번째 에세이의 문장</p>
+        </a></li>
+        <li><a href="#work5">
+          <p class="num">05</p>
+          <p class="t">두 번째 에세이 제목</p>
+          <div class="frame"><!-- 사진: <img src="work5.jpg" alt=""> --></div>
+          <p class="q">두 번째 에세이의 문장</p>
+        </a></li>
+      </ol>
+    </div>
   </section>
 </main>
 
-<!-- ========== 글 1 ========== -->
+<!-- ========== 글 01 (단편소설) ========== -->
 <article class="work" id="work1" hidden>
-  <div class="title-page"><h1>첫 번째 글 제목</h1></div>
-  <div class="text">여기에 첫 번째 글을 붙여넣으세요.
-
-줄바꿈은 그대로 보여요.</div>
-  <a class="back" href="#contents">목차로 돌아가기</a>
+  <div class="left">
+    <header class="head">
+      <p class="cat">단편소설 <span lang="en">novel</span></p>
+      <h1>사하라의 산양</h1>
+      <p class="slash" aria-hidden="true">/</p>
+      <p class="by">글 <b>백재은</b></p>
+      <p class="lead">"어떤 의미가 있는 가상의 일이라고 느껴지지 않는 거야. 진정으로 품고 싶었어."</p>
+    </header>
+    <div class="body">
+      <!-- ▼ 본문: 아래 글을 지우고 붙여넣으세요 -->
+      <div class="text">여기에 본문이 들어갑니다.</div>
+      <a class="back" href="#contents">목차로</a>
+    </div>
+  </div>
+  <div class="pics">
+    <div class="frame big"><img src="work1.jpg" alt="풀밭 위 뿔이 긴 산양 두 마리를 그린 판화"></div>
+    <div class="frame wide"></div>
+    <div class="frame tall"></div>
+  </div>
 </article>
 
-<!-- ========== 글 2 ========== -->
+<!-- ========== 글 02 (단편소설) ========== -->
 <article class="work" id="work2" hidden>
-  <div class="title-page"><h1>두 번째 글 제목</h1></div>
-  <div class="text">여기에 두 번째 글을 붙여넣으세요.
-
-줄바꿈은 그대로 보여요.</div>
-  <a class="back" href="#contents">목차로 돌아가기</a>
+  <div class="left">
+    <header class="head">
+      <p class="cat">단편소설 <span lang="en">novel</span></p>
+      <h1>두 번째 소설 제목</h1>
+      <p class="slash" aria-hidden="true">/</p>
+      <p class="by">글 <b>백재은</b></p>
+      <p class="lead">두 번째 소설의 문장</p>
+    </header>
+    <div class="body">
+      <!-- ▼ 본문: 아래 글을 지우고 붙여넣으세요 -->
+      <div class="text">여기에 본문이 들어갑니다.</div>
+      <a class="back" href="#contents">목차로</a>
+    </div>
+  </div>
+  <div class="pics">
+    <div class="frame big"><!-- 사진: <img src="work2.jpg" alt=""> --></div>
+    <div class="frame wide"></div>
+    <div class="frame tall"></div>
+  </div>
 </article>
 
-<!-- ========== 글 3 ========== -->
+<!-- ========== 글 03 (단편소설) ========== -->
 <article class="work" id="work3" hidden>
-  <div class="title-page"><h1>세 번째 글 제목</h1></div>
-  <div class="text">여기에 세 번째 글을 붙여넣으세요.
+  <div class="left">
+    <header class="head">
+      <p class="cat">단편소설 <span lang="en">novel</span></p>
+      <h1>세 번째 소설 제목</h1>
+      <p class="slash" aria-hidden="true">/</p>
+      <p class="by">글 <b>백재은</b></p>
+      <p class="lead">세 번째 소설의 문장</p>
+    </header>
+    <div class="body">
+      <!-- ▼ 본문: 아래 글을 지우고 붙여넣으세요 -->
+      <div class="text">여기에 본문이 들어갑니다.</div>
+      <a class="back" href="#contents">목차로</a>
+    </div>
+  </div>
+  <div class="pics">
+    <div class="frame big"><!-- 사진: <img src="work3.jpg" alt=""> --></div>
+    <div class="frame wide"></div>
+    <div class="frame tall"></div>
+  </div>
+</article>
 
-줄바꿈은 그대로 보여요.</div>
-  <a class="back" href="#contents">목차로 돌아가기</a>
+<!-- ========== 글 04 (에세이) ========== -->
+<article class="work" id="work4" hidden>
+  <div class="left">
+    <header class="head">
+      <p class="cat">에세이 <span lang="en">essay</span></p>
+      <h1>첫 번째 에세이 제목</h1>
+      <p class="slash" aria-hidden="true">/</p>
+      <p class="by">글 <b>백재은</b></p>
+      <p class="lead">첫 번째 에세이의 문장</p>
+    </header>
+    <div class="body">
+      <!-- ▼ 본문: 아래 글을 지우고 붙여넣으세요 -->
+      <div class="text">여기에 본문이 들어갑니다.</div>
+      <a class="back" href="#contents">목차로</a>
+    </div>
+  </div>
+  <div class="pics">
+    <div class="frame big"><!-- 사진: <img src="work4.jpg" alt=""> --></div>
+    <div class="frame wide"></div>
+    <div class="frame tall"></div>
+  </div>
+</article>
+
+<!-- ========== 글 05 (에세이) ========== -->
+<article class="work" id="work5" hidden>
+  <div class="left">
+    <header class="head">
+      <p class="cat">에세이 <span lang="en">essay</span></p>
+      <h1>두 번째 에세이 제목</h1>
+      <p class="slash" aria-hidden="true">/</p>
+      <p class="by">글 <b>백재은</b></p>
+      <p class="lead">두 번째 에세이의 문장</p>
+    </header>
+    <div class="body">
+      <!-- ▼ 본문: 아래 글을 지우고 붙여넣으세요 -->
+      <div class="text">여기에 본문이 들어갑니다.</div>
+      <a class="back" href="#contents">목차로</a>
+    </div>
+  </div>
+  <div class="pics">
+    <div class="frame big"><!-- 사진: <img src="work5.jpg" alt=""> --></div>
+    <div class="frame wide"></div>
+    <div class="frame tall"></div>
+  </div>
 </article>
 
 <script>
