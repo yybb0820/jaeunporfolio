@@ -34,6 +34,7 @@ img { display: block; width: 100%; height: auto; }
 
 /* 2. ABOUT ME */
 .about {
+  --name: 50.4px;
   /* 세 장이 같은 너비로 한 화면에 들어오도록 계산한 사진 너비 */
   --w: clamp(190px, calc((100vh - 2 * var(--pad) - 2 * var(--gap)) / 2.31), 27vw);
   --d: clamp(64px, min(13vw, 20vh), 230px);   /* ABOUT ME 글자 크기 */
@@ -49,13 +50,14 @@ img { display: block; width: 100%; height: auto; }
 .about .name, .about h2 span {
   font-size: var(--d); font-weight: 700; line-height: .8; letter-spacing: -.055em; white-space: nowrap;
 }
-.about .name { grid-area: 1 / 1; font-size: calc(var(--d) * .38); font-weight: 900; line-height: .95; }
+/* 이름 줄 오른쪽 끝이 이메일 버튼 gmail의 a에 맞는 크기 */
+.about .name { grid-area: 1 / 1; font-size: var(--name); font-weight: 900; line-height: .95; }
 .about .en { position: relative; top: .1em; margin-left: .32em; font-size: .65em; font-weight: 700; letter-spacing: -.03em; }
 .about h2 .word { grid-area: 1 / 1 / 2 / -1; align-self: end; justify-self: start; padding-bottom: .24em; }
 .about h2 .me { grid-area: 2 / 2; justify-self: end; }
 .bio { grid-area: 2 / 1; margin-top: -.35em; max-width: 40em; white-space: pre-line; line-height: 1.7; }
 .contact {
-  grid-area: 1 / 1 / 2 / -1; align-self: start; margin-top: calc(var(--d) * .361 + 18px);   /* 이름 바로 아래 */
+  grid-area: 1 / 1 / 2 / -1; align-self: start; margin-top: calc(var(--name) * .95 + 18px);   /* 이름 바로 아래 */
   display: flex; flex-wrap: wrap; gap: 8px;
 }
 .contact a { border: 1.5px solid var(--red); border-radius: 999px; padding: 8px 18px; line-height: 1.35; transition: background-color .15s, color .15s; }
@@ -132,6 +134,7 @@ img { display: block; width: 100%; height: auto; }
   .group .num { grid-column: 1; grid-row: 1 / 4; font-size: 28px; margin: 0; }
   .win { font-size: 16px; line-height: 30px; }
 }
+@media (max-width: 445px) { .about { --name: 27.6px; } }
 </style>
 </head>
 <body>
