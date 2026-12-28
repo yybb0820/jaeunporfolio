@@ -93,11 +93,13 @@ img { display: block; width: 100%; height: auto; }
 }
 .box { flex: 1; min-height: 0; }
 .win { overflow: hidden; max-width: 646px; margin: 0 auto; font-size: 17px; line-height: 34px; outline: 0; }
-/* 글의 첫 화면: 제목, 글쓴이, 대사만 */
-.head { text-align: center; padding-top: 34%; padding-top: calc(var(--size, 600px) * .34); display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+/* 글의 첫 화면 */
+.head { position: relative; text-align: center; padding-top: 34%; padding-top: calc(var(--size, 600px) * .34); display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
 .head h1 { font-size: clamp(32px, 3.4vw, 60px); font-weight: 700; line-height: 1.35; letter-spacing: -.03em; color: var(--red); text-wrap: balance; }
-.by { margin-top: 28px; font-size: 15px; }
-.lead { font-style: italic; max-width: 28em; margin: 44px auto 0; font-size: 16px; font-weight: 700; line-height: 1.9; text-wrap: balance; }
+.cat { position: absolute; top: 0; left: 0; right: 0; font-size: 14px; font-weight: 700; }
+.slash { margin: 14px 0; font-size: 24px; }
+.by { font-size: 15px; }
+.lead { font-style: italic; max-width: 28em; margin: 36px auto 0; font-size: 16px; font-weight: 700; line-height: 1.9; text-wrap: balance; }
 /* 단어는 자르지 않고, 양쪽 끝을 가지런히 */
 .sheet { overflow: hidden; }
 .text .cont { text-indent: 0; }
@@ -209,7 +211,9 @@ img { display: block; width: 100%; height: auto; }
   <div class="box">
     <div class="win">
     <header class="head">
+      <p class="cat">단편소설 <span lang="en">novel</span></p>
       <h1>사하라의 산양</h1>
+      <p class="slash" aria-hidden="true">/</p>
       <p class="by">글 <b>백재은</b></p>
       <p class="lead">"어떤 의미가 있는 가상의 일이라고 느껴지지 않는 거야. 진정으로 품고 싶었어."</p>
     </header>
@@ -263,7 +267,9 @@ img { display: block; width: 100%; height: auto; }
   <div class="box">
     <div class="win">
     <header class="head">
+      <p class="cat">단편소설 <span lang="en">novel</span></p>
       <h1>두 번째 소설 제목</h1>
+      <p class="slash" aria-hidden="true">/</p>
       <p class="by">글 <b>백재은</b></p>
       <p class="lead">두 번째 소설의 문장</p>
     </header>
@@ -284,7 +290,9 @@ img { display: block; width: 100%; height: auto; }
   <div class="box">
     <div class="win">
     <header class="head">
+      <p class="cat">단편소설 <span lang="en">novel</span></p>
       <h1>세 번째 소설 제목</h1>
+      <p class="slash" aria-hidden="true">/</p>
       <p class="by">글 <b>백재은</b></p>
       <p class="lead">세 번째 소설의 문장</p>
     </header>
@@ -305,7 +313,9 @@ img { display: block; width: 100%; height: auto; }
   <div class="box">
     <div class="win">
     <header class="head">
+      <p class="cat">에세이 <span lang="en">essay</span></p>
       <h1>첫 번째 에세이 제목</h1>
+      <p class="slash" aria-hidden="true">/</p>
       <p class="by">글 <b>백재은</b></p>
       <p class="lead">첫 번째 에세이의 문장</p>
     </header>
@@ -326,7 +336,9 @@ img { display: block; width: 100%; height: auto; }
   <div class="box">
     <div class="win">
     <header class="head">
+      <p class="cat">에세이 <span lang="en">essay</span></p>
       <h1>두 번째 에세이 제목</h1>
+      <p class="slash" aria-hidden="true">/</p>
       <p class="by">글 <b>백재은</b></p>
       <p class="lead">두 번째 에세이의 문장</p>
     </header>
