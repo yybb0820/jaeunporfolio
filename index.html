@@ -93,13 +93,16 @@ img { display: block; width: 100%; height: auto; }
 }
 .box { flex: 1; min-height: 0; }
 .win { overflow: hidden; max-width: 646px; margin: 0 auto; font-size: 17px; line-height: 34px; outline: 0; }
-.head { text-align: center; padding-bottom: 68px; }
-.cat { font-size: 14px; font-weight: 700; }
-.head h1 { margin-top: 9vh; font-size: clamp(28px, 2.7vw, 46px); font-weight: 700; line-height: 1.4; letter-spacing: -.03em; color: var(--red); text-wrap: balance; }
-.slash { margin: 6px 0; font-size: 22px; }
-.by { font-size: 14px; }
-.lead { font-style: italic; max-width: 28em; margin: 20px auto 0; font-size: 16px; font-weight: 700; line-height: 1.9; text-wrap: balance; }
+/* 글의 첫 화면: 제목, 글쓴이, 대사만 */
+.head { text-align: center; padding-top: 34%; padding-top: calc(var(--size, 600px) * .34); display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.head h1 { font-size: clamp(32px, 3.4vw, 60px); font-weight: 700; line-height: 1.35; letter-spacing: -.03em; color: var(--red); text-wrap: balance; }
+.by { margin-top: 28px; font-size: 15px; }
+.lead { font-style: italic; max-width: 28em; margin: 44px auto 0; font-size: 16px; font-weight: 700; line-height: 1.9; text-wrap: balance; }
 /* 단어는 자르지 않고, 양쪽 끝을 가지런히 */
+.sheet { overflow: hidden; }
+.text .cont { text-indent: 0; }
+.text .gap { margin-top: 1lh; }        /* 대화와 [ ] 부분의 위아래 한 줄 */
+.sheet > :first-child { margin-top: 0; }
 .text p { text-indent: 1em; text-align: justify; word-break: keep-all; text-wrap: pretty; }
 .foot { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 646px; margin: 0 auto; color: var(--red); font-size: 14px; }
 .back { padding: 6px 16px; border: 1.5px solid var(--red); border-radius: 999px; line-height: 1.35; }
@@ -126,7 +129,6 @@ img { display: block; width: 100%; height: auto; }
   .group a > * { grid-column: 2; }
   .group .num { grid-column: 1; grid-row: 1 / 4; font-size: 28px; margin: 0; }
   .win { font-size: 16px; line-height: 30px; }
-  .head { padding-bottom: 45px; }
 }
 </style>
 </head>
@@ -207,9 +209,7 @@ img { display: block; width: 100%; height: auto; }
   <div class="box">
     <div class="win">
     <header class="head">
-      <p class="cat">단편소설 <span lang="en">novel</span></p>
       <h1>사하라의 산양</h1>
-      <p class="slash" aria-hidden="true">/</p>
       <p class="by">글 <b>백재은</b></p>
       <p class="lead">"어떤 의미가 있는 가상의 일이라고 느껴지지 않는 거야. 진정으로 품고 싶었어."</p>
     </header>
@@ -263,9 +263,7 @@ img { display: block; width: 100%; height: auto; }
   <div class="box">
     <div class="win">
     <header class="head">
-      <p class="cat">단편소설 <span lang="en">novel</span></p>
       <h1>두 번째 소설 제목</h1>
-      <p class="slash" aria-hidden="true">/</p>
       <p class="by">글 <b>백재은</b></p>
       <p class="lead">두 번째 소설의 문장</p>
     </header>
@@ -286,9 +284,7 @@ img { display: block; width: 100%; height: auto; }
   <div class="box">
     <div class="win">
     <header class="head">
-      <p class="cat">단편소설 <span lang="en">novel</span></p>
       <h1>세 번째 소설 제목</h1>
-      <p class="slash" aria-hidden="true">/</p>
       <p class="by">글 <b>백재은</b></p>
       <p class="lead">세 번째 소설의 문장</p>
     </header>
@@ -309,9 +305,7 @@ img { display: block; width: 100%; height: auto; }
   <div class="box">
     <div class="win">
     <header class="head">
-      <p class="cat">에세이 <span lang="en">essay</span></p>
       <h1>첫 번째 에세이 제목</h1>
-      <p class="slash" aria-hidden="true">/</p>
       <p class="by">글 <b>백재은</b></p>
       <p class="lead">첫 번째 에세이의 문장</p>
     </header>
@@ -332,9 +326,7 @@ img { display: block; width: 100%; height: auto; }
   <div class="box">
     <div class="win">
     <header class="head">
-      <p class="cat">에세이 <span lang="en">essay</span></p>
       <h1>두 번째 에세이 제목</h1>
-      <p class="slash" aria-hidden="true">/</p>
       <p class="by">글 <b>백재은</b></p>
       <p class="lead">두 번째 에세이의 문장</p>
     </header>
@@ -368,20 +360,57 @@ const motion = () => still.matches ? 'instant' : 'smooth';
 let open = null, page = 0, total = 1, size = 0;
 history.scrollRestoration = 'manual';
 
-// 글: 줄이 중간에 잘리지 않도록 화면에 들어가는 줄 수만큼 한 쪽으로 나눔
+// 글을 문단과 문장으로 나눠 둠. “ ” 대화와 [ ] 글은 통째로 다룸
+const kind = t => (t.match(/^[“"\[]/) || [''])[0];
+const stories = new Map(works.map(w => {
+  const list = [...w.querySelectorAll('.text p')].map(p => p.textContent.trim()).filter(Boolean);
+  return [w, list.map((t, i) => ({
+    gap: i > 0 && kind(t) !== kind(list[i - 1]),
+    parts: kind(t) ? [t] : t.split(/(?<=[.?!…]["”’)]?)\s+/)
+  }))];
+}));
+
+// 한 쪽에 들어가는 만큼 문장을 채움 → 쪽의 시작과 끝이 항상 문장의 시작과 끝
+let starts = [];
 function layout() {
   if (!open) return;
   const win = open.querySelector('.win'), head = open.querySelector('.head'), text = open.querySelector('.text');
-  const at = page / total;
+  const at = page ? starts[page - 1] : -1;
   const line = parseFloat(getComputedStyle(win).lineHeight);
-  size = Math.max(1, Math.floor(open.querySelector('.box').clientHeight / line)) * line;
+  size = Math.max(3, Math.floor(open.querySelector('.box').clientHeight / line)) * line;
   win.style.height = size + 'px';
-  head.style.height = text.style.paddingBottom = '';
-  head.style.height = Math.ceil(head.offsetHeight / line) * line + 'px';
-  const full = head.offsetHeight + text.offsetHeight;
-  total = Math.max(1, Math.ceil((full - 1) / size));
-  text.style.paddingBottom = Math.max(0, total * size - full) + 'px';
-  turn(Math.round(at * total), 'instant');
+  win.style.setProperty('--size', size + 'px');
+  head.style.height = size + 'px';
+  text.textContent = '';
+  starts = [];
+  let sheet, n = 0;
+  const add = () => {
+    sheet = text.appendChild(document.createElement('div'));
+    sheet.className = 'sheet';
+    starts.push(n);
+  };
+  add();
+  for (const { gap, parts } of stories.get(open)) {
+    let p = null;
+    parts.forEach((part, i) => {
+      const put = () => {
+        p = sheet.appendChild(document.createElement('p'));
+        p.className = i ? 'cont' : gap ? 'gap' : '';
+        p.textContent = part;
+      };
+      const before = p && p.textContent;
+      if (p) p.textContent += ' ' + part; else put();
+      if (sheet.offsetHeight > size + 1 && (sheet.children.length > 1 || before)) {
+        if (before) p.textContent = before; else p.remove();
+        add();
+        put();
+      }
+      n++;
+    });
+  }
+  text.querySelectorAll('.sheet').forEach(x => { x.style.height = size + 'px'; });
+  total = 1 + starts.length;
+  turn(at < 0 ? 0 : 1 + starts.findLastIndex(x => x <= at), 'instant');
 }
 function turn(n, behavior = motion()) {
   page = Math.max(0, Math.min(total - 1, n));
